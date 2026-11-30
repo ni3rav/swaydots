@@ -18,6 +18,7 @@ Home paths are symlinks into this tree — edit here, then commit. Don’t repla
 |---------|---------|
 | `sway` | `~/.config/sway` — keybinds/WM only; Noctalia for launcher/OSD/bar/lock |
 | `xdg` | mimeapps, portals, `environment.d` + `qt6ct` for Qt theming |
+| `flatpak` | global Flatpak override: GTK config, KDE color scheme, user themes and icons |
 | `noctalia` | bar + builtin and community theme templates |
 | `nwg-displays` | `~/.config/nwg-displays/profiles` |
 | `displays` | `~/.local/bin/displays` (display layout picker, Super+P) |
@@ -36,6 +37,8 @@ Home paths are symlinks into this tree — edit here, then commit. Don’t repla
 Both VSCodium profiles read the same settings and keybindings: Dark Modern, the activity bar hidden, and the command center off. Extension lists are `codium/sync/profiles/dev` and `codium/sync/profiles/jupyter`. After installing an extension, run **Sync Settings: Upload** in that profile.
 
 Thin thread: Sway moves windows; every GUI verb is `noctalia msg …`. Qt apps need `qt6ct` + `QT_QPA_PLATFORMTHEME=qt6ct` (stowed; re-login after first stow).
+
+Flatpak does not see `/usr/share/themes` or the session's `qt6ct` plugin. The `flatpak` package mounts GTK 3/4 config, `kdeglobals`, the color scheme, and the user theme and icon directories, and sets `QT_QPA_PLATFORMTHEME=kde` so a KDE runtime reads the Noctalia scheme. Restore copies `adw-gtk3` and `adw-gtk3-dark` into `~/.local/share/themes` (a symlink into `/usr` does not resolve in the sandbox) and links Papirus into `~/.local/share/icons`. Libadwaita flatpaks read the mounted `gtk-4.0/gtk.css` and the desktop portal's prefer-dark setting.
 
 Enabled templates:
 

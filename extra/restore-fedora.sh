@@ -476,6 +476,29 @@ step_papirus_icons() {
   fi
 }
 
+# Flatpak hides /usr. A symlink from ~/.local/share/themes into /usr/share/themes
+# does not resolve in the sandbox, so the GTK3 themes are copied. Icon themes are
+# symlinked; those links do resolve. The override that mounts them is stowed.
+step_flatpak_themes() {
+  local theme icon dest
+  mkdir -p "$HOME/.local/share/themes" "$HOME/.local/share/icons"
+  for theme in adw-gtk3 adw-gtk3-dark; do
+    dest="$HOME/.local/share/themes/$theme"
+    if [[ ! -d "/usr/share/themes/$theme" ]]; then
+      warn "missing /usr/share/themes/$theme; Flatpak GTK3 stays on the runtime theme"
+      continue
+    fi
+    rm -rf "$dest"
+    cp -a "/usr/share/themes/$theme" "$dest"
+  done
+  for icon in Adwaita Papirus Papirus-Dark breeze-dark; do
+    if [[ -d "/usr/share/icons/$icon" ]]; then
+      ln -sfn "/usr/share/icons/$icon" "$HOME/.local/share/icons/$icon"
+    fi
+  done
+  ok "Flatpak can see adw-gtk3 and Papirus-Dark"
+}
+
 # xfconfd replaces thunar.xml on every write, so these are set rather than stowed.
 step_thunar_prefs() {
   need_cmd xfconf-query || { warn "xfconf-query missing; Thunar keeps its defaults"; return 0; }
@@ -668,6 +691,7 @@ main() {
   run_step "Install Flatpak apps (OBS, OnlyOffice)" step_flatpaks
   run_step "Install GitHub CLI" step_github_cli
   run_step "Install Papirus icon theme" step_papirus_icons
+  run_step "Expose Noctalia theme to Flatpak" step_flatpak_themes
   run_step "Set Thunar preferences" step_thunar_prefs
   run_step "Theme Firefox with Pywalfox" step_firefox_theme
   run_step "Make Brave Origin the default browser" step_brave_origin
