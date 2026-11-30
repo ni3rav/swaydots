@@ -477,8 +477,10 @@ step_papirus_icons() {
 }
 
 # Flatpak hides /usr. A symlink from ~/.local/share/themes into /usr/share/themes
-# does not resolve in the sandbox, so the GTK3 themes are copied. Icon themes are
-# symlinked; those links do resolve. The override that mounts them is stowed.
+# does not resolve in the sandbox, so the GTK3 themes are copied. Papirus already
+# lives in ~/.local/share/icons as the papirus-icons template's recolored copy;
+# Adwaita and breeze-dark (Papirus falls back to them) are symlinked, and those
+# links do resolve. The override that mounts them is stowed.
 step_flatpak_themes() {
   local theme icon dest
   mkdir -p "$HOME/.local/share/themes" "$HOME/.local/share/icons"
@@ -491,8 +493,8 @@ step_flatpak_themes() {
     rm -rf "$dest"
     cp -a "/usr/share/themes/$theme" "$dest"
   done
-  for icon in Adwaita Papirus Papirus-Dark breeze-dark; do
-    if [[ -d "/usr/share/icons/$icon" ]]; then
+  for icon in Adwaita breeze-dark; do
+    if [[ -d "/usr/share/icons/$icon" && ! -d "$HOME/.local/share/icons/$icon" ]]; then
       ln -sfn "/usr/share/icons/$icon" "$HOME/.local/share/icons/$icon"
     fi
   done
