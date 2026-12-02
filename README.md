@@ -4,7 +4,7 @@
 
 ![Noctalia launcher over the same wallpaper](assets/launcher.png)
 
-Fedora 45 · Sway · Noctalia · Ghostty · zsh · JetBrainsMono Nerd Font
+Fedora 45 · Sway · Noctalia · Ghostty · zsh · OpenMono Nerd
 
 Screenshots in `assets/` are not a Stow package.
 

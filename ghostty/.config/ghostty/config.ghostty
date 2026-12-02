@@ -3,5 +3,5 @@ window-padding-x = 10
 window-padding-y = 6
 window-decoration = none
 theme = noctalia
-font-family = JetBrainsMono Nerd Font
+font-family = OpenMono Nerd
 confirm-close-surface = false

@@ -7,8 +7,8 @@
 | `brave-origin` | `~/.config/BraveSoftware/Brave-Origin/swaydots/extensions.json` | Installed extensions and the Proton Pass shortcut. Restore force-installs that list. There is no Noctalia theme template. When Brave Origin is closed, restore sets Appearance to Use GTK (`extensions.theme.system_theme = 1`), so it follows the Noctalia GTK palette. |
 | `zsh` | `~/.zshrc`, `~/.zsh` | Plugin submodules; one `.zshrc` |
 | `starship` | `~/.config/starship.toml` | COPR `atim/starship` |
-| `ghostty` | `~/.config/ghostty/config.ghostty` | TokyoNight + JetBrainsMono NF |
-| `fonts` | fonts + fontconfig | JetBrainsMono NF, Plus Jakarta Sans, Noto Indic |
+| `ghostty` | `~/.config/ghostty/config.ghostty` | TokyoNight + OpenMono Nerd |
+| `fonts` | fonts + fontconfig | OpenMono Nerd, Plus Jakarta Sans, Noto Indic |
 | `git` | `~/.gitconfig` | |
 | `codium` / `cursor` | User settings/keybindings | Default profile is the dev extension list; `jupyter` is the only other profile. Both use the same settings: Dark Modern, hidden activity bar, command center off. New extensions: **Sync Settings: Upload** in that profile (`codium/sync`). `~/.cursor/cli-config.json` is seeded once from `extra/cursor-cli-config.json` by `step_cursor_cli`, not stowed, because the CLI rewrites it with account state |
 

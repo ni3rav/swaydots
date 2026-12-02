@@ -22,13 +22,13 @@ capsule_fill = "surface_container"
 capsule_opacity = 1.0
 capsule_padding = 6.0
 capsule_thickness = 0.76
-center = [  ]
+center = [ "active_window" ]
 compositor_blur = false
 concave_edge_corners = false
 contact_shadow = false
 enabled = true
-end = [ "tray", "notifications", "cpu", "ram", "temp", "caffeine", "battery", "brightness", "media", "volume", "network", "bluetooth", "session", "clock" ]
-font_family = "JetBrainsMono NF"
+end = [ "tray", "notifications", "caffeine", "battery", "brightness", "media", "volume", "network", "bluetooth", "session", "clock" ]
+font_family = "OpenMono Nerd"
 font_scale = 1.0
 font_weight = 500
 hover_highlight = true
@@ -58,32 +58,21 @@ widget_spacing = 20
 anchor = true
 type = "swaydots/bar:workspaces"
 
+[widget.active_window]
+display = "text_only"
+icon_size = 16.0
+max_length = 260.0
+min_length = 80.0
+show_empty_label = true
+show_glyph = false
+title_scroll = "none"
+type = "active_window"
+
 [widget.tray]
 colorize_icons = true
 drawer = true
 match_adjacent_spacing = true
 type = "tray"
-
-[widget.cpu]
-show_glyph = true
-show_value = true
-stat = "cpu_usage"
-type = "sysmon"
-visualization = "none"
-
-[widget.ram]
-show_glyph = true
-show_value = true
-stat = "ram_pct"
-type = "sysmon"
-visualization = "none"
-
-[widget.temp]
-show_glyph = true
-show_value = true
-stat = "cpu_temp"
-type = "sysmon"
-visualization = "none"
 
 [widget.battery]
 display_mode = "none"

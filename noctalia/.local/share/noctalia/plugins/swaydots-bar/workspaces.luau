@@ -2,7 +2,7 @@
 -- Sway destroys empty workspaces, so 1..PINNED are synthesised when IPC doesn't report them.
 
 local PINNED = 6
-local FONT = "JetBrainsMono NF"
+local FONT = "OpenMono Nerd"
 
 local STREAM = "swaymsg -t get_workspaces -r | tr -d '\\n'; echo; "
   .. "swaymsg -t subscribe -m '[\"workspace\",\"window\"]' | while read -r _; do "

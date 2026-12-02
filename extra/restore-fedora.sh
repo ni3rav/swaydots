@@ -632,9 +632,10 @@ step_dotfiles() {
 
   if [[ -d "$DOTFILES_DIR/fonts" ]]; then
     fc-cache -fv
-    fc-list : family | grep -qi 'JetBrainsMono' \
-      || { err "JetBrainsMono Nerd Font not visible to fontconfig"; return 1; }
-    ok "fonts: JetBrainsMono Nerd Font available"
+    fc-list : family | grep -qi 'OpenMono Nerd' \
+      || { err "OpenMono Nerd not visible to fontconfig"; return 1; }
+    gsettings set org.gnome.desktop.interface monospace-font-name 'OpenMono Nerd 11' 2>/dev/null || true
+    ok "fonts: OpenMono Nerd available"
   fi
 
   if [[ -d "$DOTFILES_DIR/zsh" ]]; then
